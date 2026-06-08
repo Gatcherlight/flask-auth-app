@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+{% block title %}Дашборд{% endblock %}
+{% block content %}
+<div style="max-width: 600px; width: 100%;">
+  <div class="welcome-tag">✓ Авторизован</div>
+  <div class="page-title">Привет,<br>{{ user.username }}</div>
+  <div class="page-sub">Вы успешно вошли в систему</div>
+
+  <div class="dashboard-grid">
+    <div class="stat-card">
+      <div class="stat-label">ID пользователя</div>
+      <div class="stat-value">#{{ user.id }}</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-label">Email</div>
+      <div class="stat-value" style="font-size: 0.85rem; font-family: 'Onest', sans-serif; -webkit-text-fill-color: unset; color: var(--text);">{{ user.email }}</div>
+    </div>
+  </div>
+
+  <a href="/logout" class="logout-btn">← Выйти</a>
+</div>
+{% endblock %}
